@@ -14,6 +14,7 @@ import {
   NaturalSunEvents,
   NaturalMoonPosition,
   NaturalMoonEvents,
+  NaturalSeasons,
   MustachesRange,
   resetCaches
 } from '../src/index';
@@ -74,6 +75,14 @@ function compute(c: Vector): Vector {
     longitude_string_2: nd.toLongitudeString(2),
     string: nd.toString()
   };
+
+  const ss = NaturalSeasons(nd);
+  Object.assign(out, {
+    season_southern_solstice_ms: ss.southernSolstice,
+    season_northward_equinox_ms: ss.northwardEquinox,
+    season_northern_solstice_ms: ss.northernSolstice,
+    season_southward_equinox_ms: ss.southwardEquinox
+  });
 
   const latitude = c.latitude as number | null;
   if (latitude !== null) {

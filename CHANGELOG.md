@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.0]
+
+### Added
+- `NaturalSeasons(naturalDate)`: the instants (unix ms UTC) of the southern solstice that opens the natural year, then the northward equinox, the northern solstice and the southward equinox inside it, as `southernSolstice`, `northwardEquinox`, `northernSolstice`, `southwardEquinox`. named by the course of the sun, south to north and back: the hemisphere decides which is winter.
+- Four fields in every golden vector (`season_southern_solstice_ms`, `season_northward_equinox_ms`, `season_northern_solstice_ms`, `season_southward_equinox_ms`); the existing ones are unchanged.
+
 ## [3.0.1]
 
 ### Changed

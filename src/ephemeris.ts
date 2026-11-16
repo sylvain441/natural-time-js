@@ -91,6 +91,28 @@ export function NaturalMoonEvents(naturalDate: NaturalDate, latitude: number) {
 }
 
 /**
+ * The four days of the sun in this natural year, unix ms UTC: the southern solstice
+ * that opens it, then the northward equinox, the northern solstice and the southward equinox
+ * inside it. Named by the course of the sun, south to north and back: the hemisphere decides which is winter.
+ * Seen from the planet, so the same whatever the longitude.
+ */
+export function NaturalSeasons(naturalDate: NaturalDate) {
+    observer(naturalDate, 0);
+    // The year starts one or two days after its southern solstice: same UTC year
+    const year = new Date(naturalDate.yearStart).getUTCFullYear();
+    return cached(`SEASONS_${year}`, () => {
+        const opening = Seasons(year);
+        const closing = Seasons(year + 1);
+        return {
+            southernSolstice: opening.dec_solstice.date.getTime(),
+            northwardEquinox: closing.mar_equinox.date.getTime(),
+            northernSolstice: closing.jun_solstice.date.getTime(),
+            southwardEquinox: closing.sep_equinox.date.getTime()
+        };
+    });
+}
+
+/**
  * The mustaches: sunrise and sunset at both solstices of the year, seen from NT 0,
  * and how far they swing on average (0 to 90).
  */

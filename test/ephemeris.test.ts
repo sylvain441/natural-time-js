@@ -10,6 +10,7 @@ import {
   NaturalSunEvents,
   NaturalMoonPosition,
   NaturalMoonEvents,
+  NaturalSeasons,
   MustachesRange,
 } from '../src/index';
 
@@ -93,5 +94,45 @@ describe('mustaches', () => {
     expect(north).toBeLessThanOrEqual(90);
     expect(MustachesRange(date, -46).averageMustacheAngle).toBeCloseTo(north, 0);
     expect(MustachesRange(date, 0).averageMustacheAngle).toBeLessThan(north);
+  });
+});
+
+describe('NaturalSeasons', () => {
+  test('refuses what is not a NaturalDate', () => {
+    expect(() => NaturalSeasons(instant as any)).toThrow('Invalid naturalDate');
+  });
+
+  test('the four days of the sun of the natural year, in order, the first before the year', () => {
+    const date = new NaturalDate(instant, 2.3522);
+    const s = NaturalSeasons(date);
+    // The southern solstice of 2025, then 2026: the year 14 opens one day later
+    expect(new Date(s.southernSolstice).toISOString().slice(0, 10)).toBe('2025-12-21');
+    expect(new Date(s.northwardEquinox).toISOString().slice(0, 10)).toBe('2026-03-20');
+    expect(new Date(s.northernSolstice).toISOString().slice(0, 10)).toBe('2026-06-21');
+    expect(new Date(s.southwardEquinox).toISOString().slice(0, 10)).toBe('2026-09-23');
+    expect(s.southernSolstice).toBeLessThanOrEqual(date.yearStart);
+    expect(date.yearStart - s.southernSolstice).toBeLessThan(3 * NaturalDate.MILLISECONDS_PER_DAY);
+    expect(s.southernSolstice).toBeLessThan(s.northwardEquinox);
+    expect(s.northwardEquinox).toBeLessThan(s.northernSolstice);
+    expect(s.northernSolstice).toBeLessThan(s.southwardEquinox);
+    expect(s.southwardEquinox).toBeLessThan(date.yearStart + date.yearDuration * NaturalDate.MILLISECONDS_PER_DAY);
+  });
+
+  test('every day of a year, at any longitude, gets the same four instants', () => {
+    const first = NaturalSeasons(new NaturalDate(Date.UTC(2026, 2, 1), 0));
+    for (const longitude of [-180, -73.57, 0, 179.9, 180]) {
+      const open = new NaturalDate(Date.UTC(2026, 2, 1), longitude);
+      const close = new NaturalDate(open.yearStart + (open.yearDuration - 1) * NaturalDate.MILLISECONDS_PER_DAY, longitude);
+      expect(open.year).toBe(close.year);
+      expect(NaturalSeasons(open)).toEqual(NaturalSeasons(close));
+      expect(NaturalSeasons(open).southernSolstice).toBe(first.southernSolstice);
+    }
+  });
+
+  test('the next natural year starts at the next southern solstice', () => {
+    const date = new NaturalDate(instant, 0);
+    const next = new NaturalDate(date.yearStart + date.yearDuration * NaturalDate.MILLISECONDS_PER_DAY, 0);
+    expect(NaturalSeasons(next).southernSolstice).toBeGreaterThan(NaturalSeasons(date).southwardEquinox);
+    expect(new Date(NaturalSeasons(next).southernSolstice).getUTCFullYear()).toBe(2026);
   });
 });

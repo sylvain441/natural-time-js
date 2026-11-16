@@ -119,7 +119,7 @@ naturalDate.toDayOfMoonString();     // "01"
 Calculate precise celestial events and positions:
 
 ```javascript
-import { NaturalDate, NaturalSunPosition, NaturalSunEvents, NaturalMoonPosition } from 'natural-time-js';
+import { NaturalDate, NaturalSunPosition, NaturalSunEvents, NaturalMoonPosition, NaturalSeasons } from 'natural-time-js';
 
 // Giza Pyramid coordinates
 const latitude = 29.9791;
@@ -140,6 +140,9 @@ console.log(sunEvents.sunset);   // 287.910°
 const moonInfo = NaturalMoonPosition(naturalDate, latitude);
 console.log(moonInfo.phase);     // 74.861° (0° new moon, 180° full moon)
 console.log(moonInfo.altitude);  // 64.323° (degrees above horizon)
+
+// The four days of the sun in this natural year, unix ms UTC (named by the course of the sun, south to north and back: the hemisphere decides which is winter)
+const { southernSolstice, northwardEquinox, northernSolstice, southwardEquinox } = NaturalSeasons(naturalDate);
 ```
 
 ## Contribute

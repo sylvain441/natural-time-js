@@ -6,5 +6,6 @@ export {
     NaturalSunEvents,
     NaturalMoonPosition,
     NaturalMoonEvents,
+    NaturalSeasons,
     MustachesRange
 } from './ephemeris.js';

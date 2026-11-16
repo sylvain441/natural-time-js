@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { Seasons } from 'astronomy-engine';
 import {
   NaturalDate, NaturalSunPosition, NaturalSunEvents, NaturalMoonPosition,
-  NaturalMoonEvents, MustachesRange, resetCaches
+  NaturalMoonEvents, NaturalSeasons, MustachesRange, resetCaches
 } from '../dist/index.js';
 
 const require = createRequire(import.meta.url);
@@ -67,6 +67,14 @@ function add(unixMs, longitude, precision, latitude) {
     longitude_string_2: nd.toLongitudeString(2),
     string: nd.toString()
   };
+
+  const ss = NaturalSeasons(nd);
+  Object.assign(c, {
+    season_southern_solstice_ms: ss.southernSolstice,
+    season_northward_equinox_ms: ss.northwardEquinox,
+    season_northern_solstice_ms: ss.northernSolstice,
+    season_southward_equinox_ms: ss.southwardEquinox
+  });
 
   if (latitude !== null) {
     const sp = NaturalSunPosition(nd, latitude);
