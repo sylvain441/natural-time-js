@@ -10,7 +10,7 @@ Our current time system - the Gregorian calendar with its arbitrary months and 2
 - **Circular Time**: Days measured in 360 degrees, following the sun's continuous journey
 - **Location-Aware**: Time calculations adjusted to your longitude, acknowledging Earth's rotation
 - **Solar-Anchored Years**: Each year begins at winter solstice, nature's true new year marker
-- **13 Perfect Moons**: 28-day cycles matching the moon's natural rhythm (364 days)
+- **13 Perfect Moons**: 28 days each, always the same (364 days). Close to the cycle of the moon (about 29.5 days), not tied to it
 - **Rainbow Days**: 1-2 days outside the count to honor year completion and solar alignment
 
 
